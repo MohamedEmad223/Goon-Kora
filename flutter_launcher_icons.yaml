@@ -1,0 +1,8 @@
+# After changing this file run: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: assets/native/icon.png
+  adaptive_icon_background: "#FFC52B"
+  adaptive_icon_foreground: assets/native/icon_foreground.png

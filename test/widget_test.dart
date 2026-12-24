@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
-
+import 'package:goon_kora/core/helpers/app_constants.dart';
+import 'package:goon_kora/core/helpers/cache_helper.dart';
+import 'package:goon_kora/core/theme/app_colors.dart';
+import 'package:goon_kora/features/home/presentation/screens/home_screen.dart';
+import 'package:goon_kora/features/splash/presentation/screens/splash_screen.dart';
 import 'package:goon_kora/main.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const GoonKoraApp());
+  for (final (mode, background) in [
+    (ThemeMode.light, AppColors.yellow),
+    (ThemeMode.dark, AppColors.navyDeep),
+  ]) {
+    testWidgets('${mode.name} splash shows, then opens home', (tester) async {
+      SharedPreferences.setMockInitialValues(
+          {AppConstants.themeMode: mode.name});
+      await CacheHelper().init();
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      await tester.pumpWidget(const GoonKoraApp());
+      await tester.pump();
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      final scaffold = tester.widget<Scaffold>(find.descendant(
+          of: find.byType(SplashScreen), matching: find.byType(Scaffold)));
+      expect(scaffold.backgroundColor, background);
+      expect(find.byType(HomeScreen), findsNothing);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+      await tester.pump(SplashScreen.displayDuration);
+      await tester.pumpAndSettle();
+      expect(find.byType(SplashScreen), findsNothing);
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+  }
 }

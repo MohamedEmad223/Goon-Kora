@@ -1,0 +1,12 @@
+# After changing this file run: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#FFC52B"
+  color_dark: "#0B1026"
+  image: assets/native/splash_light.png
+  image_dark: assets/native/splash_dark.png
+  web: false
+  android_12:
+    color: "#FFC52B"
+    color_dark: "#0B1026"
+    image: assets/native/splash_android12_light.png
+    image_dark: assets/native/splash_android12_dark.png

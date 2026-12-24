@@ -4,6 +4,7 @@ import 'package:goon_kora/core/helpers/cache_helper.dart';
 import 'package:goon_kora/core/theme/app_colors.dart';
 import 'package:goon_kora/core/theme/cubit/theme_cubit.dart';
 import 'package:goon_kora/features/home/presentation/screens/home_screen.dart';
+import 'package:goon_kora/features/splash/presentation/screens/splash_screen.dart';
 import 'package:goon_kora/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +18,7 @@ void main() {
   testWidgets('toggling switches the app theme and is remembered',
       (tester) async {
     await tester.pumpWidget(const GoonKoraApp());
+    await tester.pump(SplashScreen.displayDuration);
     await tester.pumpAndSettle();
 
     final context = tester.element(find.byType(HomeScreen));

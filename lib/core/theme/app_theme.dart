@@ -10,8 +10,8 @@ class AppTheme {
         const ColorScheme.light(
           primary: AppColors.primaryLight,
           onPrimary: AppColors.onPrimaryLight,
-          secondary: AppColors.primaryLight,
-          onSecondary: AppColors.onPrimaryLight,
+          secondary: AppColors.secondaryLight,
+          onSecondary: AppColors.onSecondaryLight,
           surface: AppColors.surfaceLight,
           onSurface: AppColors.textPrimaryLight,
           onSurfaceVariant: AppColors.textSecondaryLight,
@@ -26,8 +26,8 @@ class AppTheme {
         const ColorScheme.dark(
           primary: AppColors.primaryDark,
           onPrimary: AppColors.onPrimaryDark,
-          secondary: AppColors.primaryDark,
-          onSecondary: AppColors.onPrimaryDark,
+          secondary: AppColors.secondaryDark,
+          onSecondary: AppColors.onSecondaryDark,
           surface: AppColors.surfaceDark,
           onSurface: AppColors.textPrimaryDark,
           onSurfaceVariant: AppColors.textSecondaryDark,
