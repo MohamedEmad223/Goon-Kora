@@ -1,3 +1,4 @@
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:goon_kora/features/home/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,12 +12,17 @@ class GoonKoraApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-     debugShowCheckedModeBanner: false,
-      title: 'Goon Kora',
-      home: const HomeScreen(),
+    return ScreenUtilInit(
+      // Size of the screen in the UI design (width, height).
+      designSize: const Size(375, 812),
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) => MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'Goon Kora',
+        home: child,
+      ),
+      child: const HomeScreen(),
     );
   }
 }
-
-
