@@ -6,4 +6,6 @@ class AppConstants {
 
   // Cache keys.
   static const String themeMode = 'theme_mode';
+  static const String onboardingDone = 'onboarding_done';
+  static const String favoriteTeamId = 'favorite_team_id';
 }

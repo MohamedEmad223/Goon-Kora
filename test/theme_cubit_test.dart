@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:goon_kora/core/helpers/app_constants.dart';
 import 'package:goon_kora/core/helpers/cache_helper.dart';
 import 'package:goon_kora/core/theme/app_colors.dart';
 import 'package:goon_kora/core/theme/cubit/theme_cubit.dart';
@@ -11,7 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   setUp(() async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues(
+        {AppConstants.onboardingDone: true});
     await CacheHelper().init();
   });
 

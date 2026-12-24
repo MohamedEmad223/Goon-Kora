@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_fonts.dart';
 import 'app_styles.dart';
 
 class AppTheme {
@@ -40,6 +41,7 @@ class AppTheme {
 
   static ThemeData _build(ColorScheme colors, Color background) {
     return ThemeData(
+      fontFamily: AppFonts.body,
       colorScheme: colors,
       scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(

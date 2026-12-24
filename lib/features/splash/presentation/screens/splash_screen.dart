@@ -3,29 +3,18 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:goon_kora/configs/routes/routes.dart';
+import 'package:goon_kora/core/helpers/app_assets.dart';
+import 'package:goon_kora/core/helpers/app_constants.dart';
+import 'package:goon_kora/core/helpers/cache_helper.dart';
 import 'package:goon_kora/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../widgets/dropping_ball.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
   static const Duration displayDuration = Duration(seconds: 2);
-
-  static const String _logoLight = 'assets/images/logo_light.svg';
-  static const String _logoDark = 'assets/images/logo_dark.svg';
-  static const String _wordmark = 'assets/images/wordmark.svg';
-  static const String _tagline = 'assets/images/tagline.svg';
-
-  /// Loads the artwork ahead of time so it doesn't pop in after launch.
-  static Future<void> precacheArtwork() async {
-    await Future.wait([
-      for (final asset in [_logoLight, _logoDark, _wordmark, _tagline])
-        _precache(SvgAssetLoader(asset)),
-    ]);
-  }
-
-  static Future<void> _precache(SvgAssetLoader loader) => svg.cache
-      .putIfAbsent(loader.cacheKey(null), () => loader.loadBytes(null));
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -36,25 +25,43 @@ class _SplashScreenState extends State<SplashScreen> {
   // the whole canvas is scaled to fit the screen.
   static const Size _designSize = Size(390, 844);
 
-  late final Timer _timer;
+  // Where the ball rests inside the letter.
+  static final Rect _ballRect = Rect.fromCircle(
+    center: const Offset(244.6, 370.2),
+    radius: 47,
+  );
+
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(SplashScreen.displayDuration, () {
-      Navigator.of(context).pushReplacementNamed(Routes.home);
+    // Count from the first visible frame, so a slow launch doesn't cut the
+    // splash short.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      _timer = Timer(SplashScreen.displayDuration, _openNextScreen);
     });
+  }
+
+  void _openNextScreen() {
+    final onboardingDone =
+        CacheHelper().getData(key: AppConstants.onboardingDone) == true;
+    Navigator.of(context).pushReplacementNamed(
+      onboardingDone ? Routes.home : Routes.onboarding,
+    );
   }
 
   @override
   void dispose() {
-    _timer.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final logoColor = isDark ? AppColors.yellow : AppColors.navy;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
@@ -71,20 +78,23 @@ class _SplashScreenState extends State<SplashScreen> {
                 child: Stack(
                   children: [
                     _artwork(
-                      isDark
-                          ? SplashScreen._logoDark
-                          : SplashScreen._logoLight,
+                      AppAssets.logoLetter,
                       top: 190,
                       height: 299,
+                      color: logoColor,
+                    ),
+                    Positioned.fromRect(
+                      rect: _ballRect,
+                      child: const DroppingBall(),
                     ),
                     _artwork(
-                      SplashScreen._wordmark,
+                      AppAssets.wordmark,
                       top: 535,
                       height: 80,
-                      color: isDark ? AppColors.yellow : AppColors.navy,
+                      color: logoColor,
                     ),
                     _artwork(
-                      SplashScreen._tagline,
+                      AppAssets.tagline,
                       top: 764,
                       height: 23,
                       color: isDark ? AppColors.offWhite : AppColors.navy,
@@ -103,7 +113,7 @@ class _SplashScreenState extends State<SplashScreen> {
     String asset, {
     required double top,
     required double height,
-    Color? color,
+    required Color color,
   }) {
     return Positioned(
       top: top,
@@ -113,8 +123,7 @@ class _SplashScreenState extends State<SplashScreen> {
       child: SvgPicture.asset(
         asset,
         excludeFromSemantics: true,
-        colorFilter:
-            color == null ? null : ColorFilter.mode(color, BlendMode.srcIn),
+        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
       ),
     );
   }
