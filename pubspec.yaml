@@ -37,7 +37,7 @@ dependencies:
   # For generating code.
   build_runner: ^2.4.9
   # For verfiying sent code.
-  pinput: ^4.0.0
+  pinput: ^7.0.0
   # For more return types.
   dartz: ^0.10.1
   # For Loading styling.
@@ -51,7 +51,7 @@ dependencies:
   # For timeUp screen.
   circular_countdown_timer: ^0.2.3
   # For internet connection.
-  flutter_offline: "^3.0.1"
+  flutter_offline: "^6.0.1"
   # For secured cahce.
   flutter_secure_storage: ^9.2.2
   # Flutter plugin for launching a URL.

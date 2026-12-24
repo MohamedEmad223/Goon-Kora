@@ -16,8 +16,7 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 // Some plugins (e.g. connectivity_plus 5) compile against an older Android SDK
-// than their dependencies allow. 34 is the minimum those need; smart_auth 2 does
-// not compile against 35 or newer.
+// than their dependencies allow. 34 is the minimum those need.
 subprojects {
     afterEvaluate {
         extensions
