@@ -1,8 +1,14 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/core/helpers/cache_helper.dart';
+import 'package:goon_kora/core/theme/app_theme.dart';
+import 'package:goon_kora/core/theme/cubit/theme_cubit.dart';
 import 'package:goon_kora/features/home/presentation/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await CacheHelper().init();
   runApp(const GoonKoraApp());
 }
 
@@ -12,17 +18,25 @@ class GoonKoraApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      // Size of the screen in the UI design (width, height).
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Goon Kora',
-        home: child,
+    return BlocProvider(
+      create: (_) => ThemeCubit(CacheHelper()),
+      child: ScreenUtilInit(
+        // Size of the screen in the UI design (width, height).
+        designSize: const Size(375, 812),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) => BlocBuilder<ThemeCubit, ThemeMode>(
+          builder: (context, themeMode) => MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'Goon Kora',
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: themeMode,
+            home: child,
+          ),
+        ),
+        child: const HomeScreen(),
       ),
-      child: const HomeScreen(),
     );
   }
 }

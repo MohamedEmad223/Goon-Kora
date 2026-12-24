@@ -6,7 +6,7 @@ import 'api_exception.dart';
 class ExceptionHelperMethods {
   ExceptionHelperMethods._();
 
-  static handleDioExceptionsTypes(DioException e) {
+  static  handleDioExceptionsTypes(DioException e) {
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
         throwApiException(noInternetErrorMessage);
@@ -85,8 +85,8 @@ class ExceptionHelperMethods {
   }
 
   static Map<String, dynamic> get connectionErrorMessage =>
-      {'message': 'حاول مرة أخري في وقت لاحق'};
+      {'message': 'Something went wrong. Please try again later.'};
 
   static Map<String, dynamic> get noInternetErrorMessage =>
-      {'message': 'لا يوجد إتصال بالإنترنت أو الاتصال ضعيف'};
+      {'message': 'No internet connection or the connection is weak.'};
 }
