@@ -50,8 +50,6 @@ dependencies:
   smooth_page_indicator: ^1.1.0
   # For timeUp screen.
   circular_countdown_timer: ^0.2.3
-  # For internet connection.
-  flutter_offline: "^6.0.1"
   # For secured cahce.
   flutter_secure_storage: ^9.2.2
   # Flutter plugin for launching a URL.
