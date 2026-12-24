@@ -13,7 +13,7 @@ class GoonKoraApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
      debugShowCheckedModeBanner: false,
-
+      title: 'Goon Kora',
       home: const HomeScreen(),
     );
   }
