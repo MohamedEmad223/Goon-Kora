@@ -19,6 +19,18 @@ class AppAssets {
   static const String navTable = 'assets/images/nav_table.svg';
   static const String navPredictions = 'assets/images/nav_predictions.svg';
 
+  static const String back = 'assets/images/back.svg';
+  static const String bellOn = 'assets/images/bell_on.svg';
+  static const String bellOff = 'assets/images/bell_off.svg';
+  static const String plus = 'assets/images/plus.svg';
+  static const String minus = 'assets/images/minus.svg';
+
+  // Match events.
+  static const String eventGoal = 'assets/images/event_goal.svg';
+  static const String eventCard = 'assets/images/event_card.svg';
+  static const String eventSubstitution =
+      'assets/images/event_substitution.svg';
+
   /// Loads the artwork ahead of time so it doesn't pop in after launch.
   static Future<void> precacheSvgs() async {
     await Future.wait([
@@ -32,6 +44,14 @@ class AppAssets {
         navMatches,
         navTable,
         navPredictions,
+        back,
+        bellOn,
+        bellOff,
+        plus,
+        minus,
+        eventGoal,
+        eventCard,
+        eventSubstitution,
       ])
         _precache(SvgAssetLoader(asset)),
     ]);

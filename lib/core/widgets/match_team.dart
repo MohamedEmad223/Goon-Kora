@@ -1,15 +1,22 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:goon_kora/core/models/team.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
-import 'package:goon_kora/core/widgets/shirt_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../home_palette.dart';
+import 'shirt_icon.dart';
 
-class FeaturedMatchTeam extends StatelessWidget {
-  const FeaturedMatchTeam({super.key, required this.team});
+/// A team's shirt with its name below, shown beside the score.
+class MatchTeam extends StatelessWidget {
+  const MatchTeam({
+    super.key,
+    required this.team,
+    required this.shirtSize,
+    required this.textColor,
+  });
 
   final Team team;
+  final double shirtSize;
+  final Color textColor;
 
   @override
   Widget build(BuildContext context) {
@@ -19,16 +26,14 @@ class FeaturedMatchTeam extends StatelessWidget {
         children: [
           ShirtIcon(
             kit: team.kitFor(Theme.of(context).brightness),
-            size: 60.r,
+            size: shirtSize,
           ),
           SizedBox(height: 6.r),
           Text(
             team.name,
             textAlign: TextAlign.center,
-            style: AppStyles.semiBold14.copyWith(
-              color: HomePalette.of(context).featuredText,
-              height: 20 / 14,
-            ),
+            style: AppStyles.semiBold14
+                .copyWith(color: textColor, height: 20 / 14),
           ),
         ],
       ),

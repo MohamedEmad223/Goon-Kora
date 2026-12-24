@@ -1,7 +1,7 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/core/theme/app_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../home_palette.dart';
 import '../home_tab.dart';
 import 'home_nav_item.dart';
 
@@ -17,7 +17,7 @@ class HomeBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = HomePalette.of(context);
+    final palette = AppPalette.of(context);
 
     return DecoratedBox(
       decoration: BoxDecoration(

@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/configs/routes/routes.dart';
+import 'package:goon_kora/core/models/football_match.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../cubit/matches_cubit.dart';
@@ -10,6 +12,9 @@ import 'other_matches_section.dart';
 /// The matches tab: a day picker, the day's big match and the rest.
 class MatchesView extends StatelessWidget {
   const MatchesView({super.key});
+
+  void _openMatch(BuildContext context, FootballMatch match) =>
+      Navigator.of(context).pushNamed(Routes.match, arguments: match);
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +35,18 @@ class MatchesView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  FeaturedMatchCard(featured: state.selectedMatches.featured),
+                  FeaturedMatchCard(
+                    featured: state.selectedMatches.featured,
+                    onTap: () => _openMatch(
+                      context,
+                      state.selectedMatches.featured.match,
+                    ),
+                  ),
                   SizedBox(height: 18.r),
-                  OtherMatchesSection(matches: state.selectedMatches.others),
+                  OtherMatchesSection(
+                    matches: state.selectedMatches.others,
+                    onMatchTap: (match) => _openMatch(context, match),
+                  ),
                 ],
               ),
             ),

@@ -21,7 +21,9 @@ class AppStyles {
 
   static TextStyle get bold24 => _body(24, FontWeight.w700);
   static TextStyle get bold17 => _body(17, FontWeight.w700);
+  static TextStyle get bold16 => _body(16, FontWeight.w700);
   static TextStyle get bold15 => _body(15, FontWeight.w700);
+  static TextStyle get bold14 => _body(14, FontWeight.w700);
   static TextStyle get bold13 => _body(13, FontWeight.w700);
 
   static TextStyle get semiBold20 => _body(20, FontWeight.w600);
@@ -32,6 +34,7 @@ class AppStyles {
   static TextStyle get semiBold12 => _body(12, FontWeight.w600);
 
   static TextStyle get medium14 => _body(14, FontWeight.w500);
+  static TextStyle get medium12 => _body(12, FontWeight.w500);
 
   static TextStyle get regular16 => _body(16, FontWeight.w400);
   static TextStyle get regular14 => _body(14, FontWeight.w400);

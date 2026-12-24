@@ -1,51 +1,10 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:goon_kora/core/helpers/app_assets.dart';
-import 'package:goon_kora/core/helpers/app_constants.dart';
-import 'package:goon_kora/core/helpers/cache_helper.dart';
-import 'package:goon_kora/core/theme/app_fonts.dart';
 import 'package:goon_kora/features/home/presentation/widgets/match_row.dart';
-import 'package:goon_kora/features/splash/presentation/screens/splash_screen.dart';
-import 'package:goon_kora/main.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import 'helpers/open_home.dart';
 
 void main() {
-  // The default test font is much wider than the real ones.
-  setUpAll(() async {
-    await (FontLoader(AppFonts.display)
-          ..addFont(rootBundle.load('assets/fonts/Lalezar-Regular.ttf')))
-        .load();
-    await (FontLoader(AppFonts.body)
-          ..addFont(rootBundle.load('assets/fonts/ReadexPro-Variable.ttf')))
-        .load();
-    await AppAssets.precacheSvgs();
-  });
-
-  Future<void> openHome(
-    WidgetTester tester, {
-    ThemeMode mode = ThemeMode.light,
-    Size size = const Size(390, 844),
-  }) async {
-    tester.view
-      ..physicalSize = size
-      ..devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({
-      AppConstants.onboardingDone: true,
-      AppConstants.themeMode: mode.name,
-    });
-    await CacheHelper().init();
-    await tester.pumpWidget(const GoonKoraApp());
-    await tester.pump(SplashScreen.startTimeout);
-    await tester.pump(SplashScreen.displayDuration);
-    await tester.pumpAndSettle();
-  }
-
-  Future<void> tapText(WidgetTester tester, String text) async {
-    await tester.tap(find.text(text));
-    await tester.pumpAndSettle();
-  }
+  setUpAll(loadAppAssets);
 
   testWidgets('opens on today and switches days', (tester) async {
     await openHome(tester);
@@ -80,10 +39,9 @@ void main() {
     expect(find.text('الماتش الكبير'), findsOneWidget);
   });
 
-  for (final size in const [Size(320, 568), Size(844, 390), Size(1024, 1366)]) {
+  for (final size in difficultSizes) {
     testWidgets('fits a $size screen with large text', (tester) async {
-      tester.platformDispatcher.textScaleFactorTestValue = 2;
-      addTearDown(tester.platformDispatcher.clearAllTestValues);
+      useLargeText(tester);
 
       // Any overflow fails the test.
       await openHome(tester, size: size);

@@ -1,16 +1,23 @@
-import 'package:goon_kora/core/models/team.dart';
 import 'package:material_ui/material_ui.dart';
+
+import 'team.dart';
 
 /// A match that is upcoming, live or finished.
 sealed class FootballMatch {
-  const FootballMatch({required this.home, required this.away});
+  const FootballMatch({
+    required this.id,
+    required this.home,
+    required this.away,
+  });
 
+  final String id;
   final Team home;
   final Team away;
 }
 
 final class UpcomingMatch extends FootballMatch {
   const UpcomingMatch({
+    required super.id,
     required super.home,
     required super.away,
     required this.kickoff,
@@ -22,6 +29,7 @@ final class UpcomingMatch extends FootballMatch {
 /// A match with a score.
 sealed class StartedMatch extends FootballMatch {
   const StartedMatch({
+    required super.id,
     required super.home,
     required super.away,
     required this.homeScore,
@@ -34,6 +42,7 @@ sealed class StartedMatch extends FootballMatch {
 
 final class LiveMatch extends StartedMatch {
   const LiveMatch({
+    required super.id,
     required super.home,
     required super.away,
     required super.homeScore,
@@ -46,6 +55,7 @@ final class LiveMatch extends StartedMatch {
 
 final class FinishedMatch extends StartedMatch {
   const FinishedMatch({
+    required super.id,
     required super.home,
     required super.away,
     required super.homeScore,

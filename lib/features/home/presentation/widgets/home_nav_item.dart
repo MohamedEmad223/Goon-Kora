@@ -1,9 +1,9 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:goon_kora/core/theme/app_palette.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
+import 'package:goon_kora/core/widgets/app_icon.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../home_palette.dart';
 import '../home_tab.dart';
 
 class HomeNavItem extends StatelessWidget {
@@ -21,7 +21,7 @@ class HomeNavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = isSelected
-        ? HomePalette.of(context).activeNav
+        ? AppPalette.of(context).accent
         : Theme.of(context).colorScheme.onSurfaceVariant;
 
     return Semantics(
@@ -34,12 +34,7 @@ class HomeNavItem extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              tab.icon,
-              width: 26.r,
-              height: 26.r,
-              colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
-            ),
+            AppIcon(tab.icon, size: 26, color: color),
             SizedBox(height: 4.r),
             Text(tab.label, style: AppStyles.semiBold12.copyWith(color: color)),
           ],
