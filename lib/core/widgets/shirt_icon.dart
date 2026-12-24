@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/models/team.dart';
+import '../models/team.dart';
 
 /// A shirt in the team's colors, used in place of a club logo.
 class ShirtIcon extends StatelessWidget {

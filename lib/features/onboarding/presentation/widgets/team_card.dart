@@ -1,10 +1,9 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/core/models/team.dart';
 import 'package:goon_kora/core/theme/app_colors.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
+import 'package:goon_kora/core/widgets/shirt_icon.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../data/models/team.dart';
-import 'shirt_icon.dart';
 
 class TeamCard extends StatelessWidget {
   const TeamCard({

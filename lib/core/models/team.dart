@@ -14,6 +14,9 @@ class Team {
   /// Shirt colors that stay visible on light and on dark cards.
   final TeamKit lightKit;
   final TeamKit darkKit;
+
+  TeamKit kitFor(Brightness brightness) =>
+      brightness == Brightness.dark ? darkKit : lightKit;
 }
 
 class TeamKit {

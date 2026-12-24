@@ -14,6 +14,11 @@ class AppAssets {
   static const String tagline = 'assets/images/tagline.svg';
   static const String ball = 'assets/images/ball.svg';
 
+  // Bottom navigation icons.
+  static const String navMatches = 'assets/images/nav_matches.svg';
+  static const String navTable = 'assets/images/nav_table.svg';
+  static const String navPredictions = 'assets/images/nav_predictions.svg';
+
   /// Loads the artwork ahead of time so it doesn't pop in after launch.
   static Future<void> precacheSvgs() async {
     await Future.wait([
@@ -24,6 +29,9 @@ class AppAssets {
         wordmark,
         tagline,
         ball,
+        navMatches,
+        navTable,
+        navPredictions,
       ])
         _precache(SvgAssetLoader(asset)),
     ]);

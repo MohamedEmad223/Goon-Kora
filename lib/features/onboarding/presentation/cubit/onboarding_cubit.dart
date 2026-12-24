@@ -1,9 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:goon_kora/core/data/placeholder_teams.dart';
 import 'package:goon_kora/core/helpers/app_constants.dart';
 import 'package:goon_kora/core/helpers/cache_helper.dart';
-
-import '../../data/models/team.dart';
-import '../../data/placeholder_teams.dart';
+import 'package:goon_kora/core/models/team.dart';
 
 part 'onboarding_state.dart';
 

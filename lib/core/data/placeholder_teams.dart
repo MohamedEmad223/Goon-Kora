@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'models/team.dart';
+import '../models/team.dart';
 
 // TODO: Replace with real teams from the server before release. These are the
 // made-up teams from the design.

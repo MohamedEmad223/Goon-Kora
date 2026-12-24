@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:goon_kora/configs/routes/routes.dart';
 import 'package:goon_kora/core/helpers/cache_helper.dart';
+import 'package:goon_kora/features/home/presentation/cubit/matches_cubit.dart';
 import 'package:goon_kora/features/home/presentation/screens/home_screen.dart';
 import 'package:goon_kora/features/onboarding/presentation/cubit/onboarding_cubit.dart';
 import 'package:goon_kora/features/onboarding/presentation/screens/onboarding_screen.dart';
@@ -24,7 +25,13 @@ class AppRoutes {
           ),
         );
       case Routes.home:
-        return _fadeRoute(routeSettings, const HomeScreen());
+        return _fadeRoute(
+          routeSettings,
+          BlocProvider(
+            create: (_) => MatchesCubit(),
+            child: const HomeScreen(),
+          ),
+        );
     }
     return null;
   }
