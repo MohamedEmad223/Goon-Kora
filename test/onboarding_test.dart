@@ -28,6 +28,7 @@ void main() {
 
   Future<void> openOnboarding(WidgetTester tester) async {
     await tester.pumpWidget(const GoonKoraApp());
+    await tester.pump(SplashScreen.startTimeout);
     await tester.pump(SplashScreen.displayDuration);
     await tester.pumpAndSettle();
     expect(find.byType(OnboardingScreen), findsOneWidget);

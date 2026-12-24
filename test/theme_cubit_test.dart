@@ -20,6 +20,7 @@ void main() {
   testWidgets('toggling switches the app theme and is remembered',
       (tester) async {
     await tester.pumpWidget(const GoonKoraApp());
+    await tester.pump(SplashScreen.startTimeout);
     await tester.pump(SplashScreen.displayDuration);
     await tester.pumpAndSettle();
 

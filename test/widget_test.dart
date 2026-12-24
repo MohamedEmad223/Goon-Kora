@@ -18,7 +18,8 @@ void main() {
       )).dy;
 
   testWidgets('the ball drops into the letter', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues(
+        {AppConstants.onboardingDone: true});
     await CacheHelper().init();
     await tester.pumpWidget(const GoonKoraApp());
     await tester.pump();
@@ -26,16 +27,21 @@ void main() {
     final rest = tester.getTopLeft(find.byType(DroppingBall)).dy;
     expect(start, lessThan(rest));
 
+    await tester.pump(SplashScreen.startTimeout);
+    await tester.pump();
     await tester.pump(DroppingBall.duration);
     expect(ballTop(tester), moreOrLessEquals(rest));
-    await tester.pumpAndSettle(SplashScreen.displayDuration);
+    await tester.pump(SplashScreen.startTimeout);
+    await tester.pump(SplashScreen.displayDuration);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('the ball stays still with reduced motion', (tester) async {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues(
+        {AppConstants.onboardingDone: true});
     await CacheHelper().init();
     await tester.pumpWidget(const GoonKoraApp());
     await tester.pump();
@@ -44,7 +50,9 @@ void main() {
       ballTop(tester),
       moreOrLessEquals(tester.getTopLeft(find.byType(DroppingBall)).dy),
     );
-    await tester.pumpAndSettle(SplashScreen.displayDuration);
+    await tester.pump(SplashScreen.startTimeout);
+    await tester.pump(SplashScreen.displayDuration);
+    await tester.pumpAndSettle();
   });
 
   for (final (mode, background) in [
@@ -66,6 +74,7 @@ void main() {
       expect(scaffold.backgroundColor, background);
       expect(find.byType(HomeScreen), findsNothing);
 
+      await tester.pump(SplashScreen.startTimeout);
       await tester.pump(SplashScreen.displayDuration);
       await tester.pumpAndSettle();
       expect(find.byType(SplashScreen), findsNothing);

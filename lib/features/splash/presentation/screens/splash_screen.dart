@@ -14,7 +14,10 @@ import '../widgets/dropping_ball.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
-  static const Duration displayDuration = Duration(seconds: 2);
+  static const Duration displayDuration = Duration(milliseconds: 2400);
+
+  /// The longest wait for the first frame to reach the screen.
+  static const Duration startTimeout = Duration(seconds: 1);
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -32,16 +35,22 @@ class _SplashScreenState extends State<SplashScreen> {
   );
 
   Timer? _timer;
+  bool _hasStarted = false;
 
   @override
   void initState() {
     super.initState();
-    // Count from the first visible frame, so a slow launch doesn't cut the
-    // splash short.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      _timer = Timer(SplashScreen.displayDuration, _openNextScreen);
-    });
+    _start();
+  }
+
+  /// Waits until the splash is really on screen, so a slow launch doesn't hide
+  /// the start of the animation.
+  Future<void> _start() async {
+    await WidgetsBinding.instance.waitUntilFirstFrameRasterized
+        .timeout(SplashScreen.startTimeout, onTimeout: () {});
+    if (!mounted) return;
+    setState(() => _hasStarted = true);
+    _timer = Timer(SplashScreen.displayDuration, _openNextScreen);
   }
 
   void _openNextScreen() {
@@ -85,7 +94,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                     Positioned.fromRect(
                       rect: _ballRect,
-                      child: const DroppingBall(),
+                      child: DroppingBall(isDropping: _hasStarted),
                     ),
                     _artwork(
                       AppAssets.wordmark,
