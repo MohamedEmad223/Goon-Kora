@@ -1,8 +1,9 @@
 import 'package:flutter/services.dart';
+import 'package:goon_kora/features/predictions/presentation/widgets/predictions_view.dart';
+import 'package:goon_kora/features/standings/presentation/widgets/standings_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../home_tab.dart';
-import '../widgets/coming_soon_view.dart';
 import '../widgets/home_bottom_nav.dart';
 import '../widgets/matches_view.dart';
 
@@ -30,8 +31,8 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Scaffold(
           body: switch (_tab) {
             HomeTab.matches => const MatchesView(),
-            // TODO: Replace with the table and predictions views.
-            HomeTab.table || HomeTab.predictions => const ComingSoonView(),
+            HomeTab.table => const StandingsView(),
+            HomeTab.predictions => const PredictionsView(),
           },
           bottomNavigationBar: HomeBottomNav(
             selectedTab: _tab,

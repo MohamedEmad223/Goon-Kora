@@ -1,9 +1,8 @@
 import 'package:goon_kora/core/data/placeholder_teams.dart';
-import 'package:goon_kora/core/models/team.dart';
+import 'package:goon_kora/core/models/football_match.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'models/day_matches.dart';
-import 'models/football_match.dart';
 
 // TODO: Replace with real matches from the server before release. These are the
 // made-up matches from the design.
@@ -51,12 +50,11 @@ final Map<MatchDay, DayMatches> placeholderMatches = {
   ),
 };
 
-Team _team(String id) => placeholderTeams.firstWhere((team) => team.id == id);
-
 FootballMatch _finished(String home, String away, int homeScore, int awayScore) =>
     FinishedMatch(
-      home: _team(home),
-      away: _team(away),
+      id: '$home-$away',
+      home: placeholderTeam(home),
+      away: placeholderTeam(away),
       homeScore: homeScore,
       awayScore: awayScore,
     );
@@ -69,8 +67,9 @@ FootballMatch _live(
   required int minute,
 }) =>
     LiveMatch(
-      home: _team(home),
-      away: _team(away),
+      id: '$home-$away',
+      home: placeholderTeam(home),
+      away: placeholderTeam(away),
       homeScore: homeScore,
       awayScore: awayScore,
       minute: minute,
@@ -78,7 +77,8 @@ FootballMatch _live(
 
 FootballMatch _upcoming(String home, String away, int hour, int minute) =>
     UpcomingMatch(
-      home: _team(home),
-      away: _team(away),
+      id: '$home-$away',
+      home: placeholderTeam(home),
+      away: placeholderTeam(away),
       kickoff: TimeOfDay(hour: hour, minute: minute),
     );

@@ -1,4 +1,4 @@
-import 'football_match.dart';
+import 'package:goon_kora/core/models/football_match.dart';
 
 enum MatchDay {
   yesterday('امبارح'),

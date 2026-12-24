@@ -1,20 +1,28 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/core/models/football_match.dart';
 import 'package:goon_kora/core/theme/app_colors.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/models/football_match.dart';
-import '../home_palette.dart';
-
-/// Says whether the featured match is live, finished or still to come.
+/// Says whether a match is live, finished or still to come.
 class MatchStatusTag extends StatelessWidget {
-  const MatchStatusTag({super.key, required this.match});
+  const MatchStatusTag({
+    super.key,
+    required this.match,
+    required this.upcomingLabel,
+    required this.isOnDark,
+  });
 
   final FootballMatch match;
 
+  /// Shown before the match starts.
+  final String upcomingLabel;
+
+  /// Whether the tag sits on a dark background.
+  final bool isOnDark;
+
   @override
   Widget build(BuildContext context) {
-    final palette = HomePalette.of(context);
     final (label, background, textColor) = switch (match) {
       LiveMatch(:final minute) => (
           'لايف، الدقيقة $minute',
@@ -22,11 +30,12 @@ class MatchStatusTag extends StatelessWidget {
           Colors.white,
         ),
       FinishedMatch() => ('انتهت', Colors.white, AppColors.navy),
-      UpcomingMatch() => (
-          'الماتش الكبير',
-          palette.upcomingTag,
-          palette.upcomingTagText,
+      UpcomingMatch() when isOnDark => (
+          upcomingLabel,
+          AppColors.yellow,
+          AppColors.navy,
         ),
+      UpcomingMatch() => (upcomingLabel, AppColors.navy, Colors.white),
     };
 
     return Container(

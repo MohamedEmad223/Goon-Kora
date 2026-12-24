@@ -1,9 +1,8 @@
+import 'package:goon_kora/core/helpers/kickoff_formatting.dart';
+import 'package:goon_kora/core/models/football_match.dart';
+import 'package:goon_kora/core/theme/app_palette.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
 import 'package:material_ui/material_ui.dart';
-
-import '../../data/models/football_match.dart';
-import '../home_palette.dart';
-import '../match_formatting.dart';
 
 /// The score or kickoff time, with the match status below it.
 class MatchRowResult extends StatelessWidget {
@@ -23,7 +22,7 @@ class MatchRowResult extends StatelessWidget {
     final (status, statusColor) = switch (match) {
       LiveMatch(:final minute) => (
           'الدقيقة $minute',
-          HomePalette.of(context).liveText,
+          AppPalette.of(context).link,
         ),
       FinishedMatch() => ('انتهت', colors.onSurfaceVariant),
       UpcomingMatch(:final kickoff) => (

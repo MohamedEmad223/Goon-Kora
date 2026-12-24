@@ -66,3 +66,6 @@ const List<Team> placeholderTeams = [
     darkKit: TeamKit(Color(0xFFE88BA5), Color(0xFF7A1F3D)),
   ),
 ];
+
+Team placeholderTeam(String id) =>
+    placeholderTeams.firstWhere((team) => team.id == id);

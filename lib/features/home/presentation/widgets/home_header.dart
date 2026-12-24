@@ -1,10 +1,11 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/core/theme/app_palette.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
+import 'package:goon_kora/core/widgets/pill_tabs.dart';
+import 'package:goon_kora/core/widgets/screen_header.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/models/day_matches.dart';
-import '../home_palette.dart';
-import 'day_tab.dart';
 
 /// The app name, the current round and the day picker.
 class HomeHeader extends StatelessWidget {
@@ -21,33 +22,19 @@ class HomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: HomePalette.of(context).header,
-      child: SafeArea(
-        bottom: false,
-        minimum: EdgeInsets.only(top: 22.r),
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(20.r, 0, 20.r, 16.r),
-          child: Column(
-            children: [
-              _TitleRow(round: round),
-              SizedBox(height: 12.r),
-              Row(
-                spacing: 8.r,
-                children: [
-                  for (final day in MatchDay.values)
-                    Expanded(
-                      child: DayTab(
-                        label: day.label,
-                        isSelected: day == selectedDay,
-                        onTap: () => onDaySelected(day),
-                      ),
-                    ),
-                ],
-              ),
-            ],
+    return ScreenHeader(
+      color: AppPalette.of(context).header,
+      padding: EdgeInsets.fromLTRB(20.r, 22.r, 20.r, 16.r),
+      child: Column(
+        children: [
+          _TitleRow(round: round),
+          SizedBox(height: 12.r),
+          PillTabs(
+            labels: [for (final day in MatchDay.values) day.label],
+            selectedIndex: selectedDay.index,
+            onSelected: (index) => onDaySelected(MatchDay.values[index]),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -65,7 +52,7 @@ class _TitleRow extends StatelessWidget {
         Text(
           'جووون',
           style: AppStyles.display(46, lineHeight: 50)
-              .copyWith(color: HomePalette.of(context).headerTitle),
+              .copyWith(color: AppPalette.of(context).headerTitle),
         ),
         SizedBox(width: 12.r),
         Expanded(

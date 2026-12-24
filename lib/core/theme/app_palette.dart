@@ -1,11 +1,12 @@
-import 'package:goon_kora/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Home colors that aren't part of the app's color scheme.
+import 'app_colors.dart';
+
+/// Colors that aren't part of the app's color scheme.
 ///
 /// Dark mode isn't an inverted light mode: the featured card turns yellow.
-class HomePalette {
-  const HomePalette({
+class AppPalette {
+  const AppPalette({
     required this.header,
     required this.headerTitle,
     required this.tab,
@@ -17,15 +18,14 @@ class HomePalette {
     required this.featuredCaption,
     required this.featuredScore,
     required this.featuredLine,
-    required this.upcomingTag,
-    required this.upcomingTagText,
-    required this.liveText,
+    required this.link,
+    required this.bar,
     required this.nav,
     required this.navLine,
-    required this.activeNav,
+    required this.accent,
   });
 
-  factory HomePalette.of(BuildContext context) =>
+  factory AppPalette.of(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark ? _dark : _light;
 
   final Color header;
@@ -39,14 +39,19 @@ class HomePalette {
   final Color featuredCaption;
   final Color featuredScore;
   final Color featuredLine;
-  final Color upcomingTag;
-  final Color upcomingTagText;
-  final Color liveText;
+
+  /// Text buttons, icons and live matches.
+  final Color link;
+
+  /// Filled part of charts.
+  final Color bar;
   final Color nav;
   final Color navLine;
-  final Color activeNav;
 
-  static const _light = HomePalette(
+  /// The selected tab.
+  final Color accent;
+
+  static const _light = AppPalette(
     header: AppColors.yellow,
     headerTitle: AppColors.navy,
     tab: Color(0xFFFFDD80),
@@ -58,15 +63,14 @@ class HomePalette {
     featuredCaption: Color(0xFFC3CAE6),
     featuredScore: AppColors.yellow,
     featuredLine: Color(0xFF35406E),
-    upcomingTag: AppColors.yellow,
-    upcomingTagText: AppColors.navy,
-    liveText: AppColors.blue,
+    link: AppColors.blue,
+    bar: AppColors.blue,
     nav: Colors.white,
     navLine: Color(0xFFDDE1EC),
-    activeNav: AppColors.blue,
+    accent: AppColors.blue,
   );
 
-  static const _dark = HomePalette(
+  static const _dark = AppPalette(
     header: AppColors.navyDeep,
     headerTitle: AppColors.yellow,
     tab: Color(0xFF1E2853),
@@ -78,11 +82,10 @@ class HomePalette {
     featuredCaption: AppColors.navy,
     featuredScore: AppColors.navy,
     featuredLine: Color(0xFFC48F00),
-    upcomingTag: AppColors.navy,
-    upcomingTagText: Colors.white,
-    liveText: Color(0xFF9DABFF),
+    link: Color(0xFF9DABFF),
+    bar: Color(0xFF5B7BFF),
     nav: Color(0xFF131A38),
     navLine: AppColors.borderDark,
-    activeNav: AppColors.yellow,
+    accent: AppColors.yellow,
   );
 }

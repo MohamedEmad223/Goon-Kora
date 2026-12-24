@@ -1,15 +1,20 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:goon_kora/core/models/football_match.dart';
 import 'package:goon_kora/core/theme/app_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../data/models/football_match.dart';
 import 'match_row.dart';
 
 /// The day's matches other than the featured one.
 class OtherMatchesSection extends StatelessWidget {
-  const OtherMatchesSection({super.key, required this.matches});
+  const OtherMatchesSection({
+    super.key,
+    required this.matches,
+    required this.onMatchTap,
+  });
 
   final List<FootballMatch> matches;
+  final ValueChanged<FootballMatch> onMatchTap;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +40,7 @@ class OtherMatchesSection extends StatelessWidget {
               for (final (index, match) in matches.indexed) ...[
                 if (index > 0)
                   Divider(height: 1, thickness: 1, color: colors.outline),
-                MatchRow(match: match),
+                MatchRow(match: match, onTap: () => onMatchTap(match)),
               ],
             ],
           ),
